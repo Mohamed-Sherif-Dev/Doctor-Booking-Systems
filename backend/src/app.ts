@@ -1,4 +1,3 @@
-// import "express-async-errors"
 import express from "express"
 import cors    from "cors"
 import dotenv  from "dotenv"
@@ -22,15 +21,14 @@ app.use("/api/v1/doctors",      doctorRoutes)
 app.use("/api/v1/appointments", appointmentRoutes)
 app.use("/api/v1/admin",        adminRoutes)
 
-app.get("/api/health", (_, res) =>
-  res.json({ status: "ok", env: process.env.NODE_ENV })
-)
+app.get("/api/health", (_, res) => res.json({ status: "ok" }))
 
 app.use(errorHandler)
 
-const PORT = process.env.PORT || 5000
-app.listen(PORT, () => {
-  console.log(`🚀 Server: http://localhost:${PORT}`)
-})
+// للـ local development فقط
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 5000
+  app.listen(PORT, () => console.log(`🚀 Server: http://localhost:${PORT}`))
+}
 
 export default app
